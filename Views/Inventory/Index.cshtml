@@ -1,0 +1,238 @@
+﻿@model IEnumerable<InventoryListSystem.Models.Database.InventoryItem>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - InventoryListSystem</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/InventoryListSystem.styles.css" asp-append-version="true" />
+</head>
+<style>
+    :root {
+        --mango-main: #FFB300;
+        --mango-dark: #FB8C00;
+        --mango-leaf: #4CAF50;
+        --mango-bg: #FFFDF5;
+    }
+
+    body {
+        background-color: var(--mango-bg);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .glass-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+        border: 1px solid rgba(255, 179, 0, 0.1);
+        padding: 2rem;
+    }
+
+    .mango-title {
+        color: var(--mango-dark);
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    /* Modern Button */
+    .btn-mango {
+        background: linear-gradient(135deg, #FFB300 0%, #FB8C00 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+        transition: transform 0.2s;
+    }
+
+        .btn-mango:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(251, 140, 0, 0.3);
+            color: white;
+        }
+
+    /* Table Styling */
+    .table {
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+
+        .table thead th {
+            background-color: transparent;
+            border: none;
+            color: #8d6e63;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .table tbody tr {
+            background-color: white;
+            transition: all 0.3s;
+        }
+
+            .table tbody tr:hover {
+                transform: scale(1.01);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            }
+
+        .table td {
+            vertical-align: middle;
+            border: none;
+            padding: 1.2rem;
+        }
+
+            .table td:first-child {
+                border-radius: 10px 0 0 10px;
+            }
+
+            .table td:last-child {
+                border-radius: 0 10px 10px 0;
+            }
+
+    /* Badge for Totals */
+    .total-badge {
+        background: #fff3e0;
+        color: #e65100;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+</style>
+
+<body>
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 class="mango-title mb-0">Inventory System</h2>
+        </div>
+            <button class="btn btn-success" style="background-color: var(--mango-leaf); border:none;" data-bs-toggle="modal" data-bs-target="#addModal">
+                <i class="fas fa-plus"></i> + Add Item
+            </button>
+
+            <div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <form method="post" asp-action="Create">
+
+                            <div class="modal-header" style="background-color: var(--mango-main);">
+                                <h5 class="modal-title text-white" id="addModalLabel">Add New Item</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Item Name</label>
+                                    <input name="itemName" type="text" class="form-control" placeholder="Enter item name" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Quantity</label>
+                                    <input name="quantity" type="number" class="form-control" placeholder="Enter quantity" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Price</label>
+                                    <input name="price" type="number" step="0.01" class="form-control" placeholder="Enter price" required />
+                                </div>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button class="btn btn-mango w-100">Save Item</button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+
+    </div>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <div class="glass-card mb-4 p-3">
+        <form method="get" class="row g-2">
+            <div class="col-md-10">
+                <input name="search" value="@ViewBag.Search" class="form-control border-0 bg-light" placeholder="Search by name or batch..." />
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-mango w-100">Search</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Item Variety</th>
+                    <th>Stock Level</th>
+                    <th>Price/Unit</th>
+                    <th>Est. Value</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>@item.ItemName</strong></td>
+                            <td><span class="badge bg-light text-dark">@item.Quantity units</span></td>
+                            <td>@item.Price.ToString("C")</td>
+                            <td><span class="total-badge">@((item.Quantity * item.Price).ToString("C"))</span></td>
+                            <td class="text-end">
+                                <form method="post" asp-action="Delete" onsubmit="return confirm('Discard this batch?');">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button class="btn btn-outline-danger btn-sm border-0">
+                                        🗑️
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-5">
+                            <h4 class="text-muted">Empty Basket!</h4>
+                            <p>No items match your search.</p>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+
+
+
+    @{
+        int totalPages = (int)Math.Ceiling((double)ViewBag.TotalItems / (ViewBag.PageSize ?? 10));
+    }
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.Page ? "active" : "")">
+                    <a class="page-link border-0 mx-1 rounded shadow-sm" href="?page=@i&search=@ViewBag.Search">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+</div>
+</body>
+</html>
+

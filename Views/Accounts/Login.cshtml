@@ -1,0 +1,133 @@
+﻿@model InventoryListSystem.Models.LoginModel
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - InventoryListSystem</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/InventoryListSystem.styles.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --mango-main: #FFB300;
+            --mango-dark: #FB8C00;
+            --mango-leaf: #4CAF50;
+            --mango-bg: #FFFDF5;
+        }
+
+        body {
+            background-color: var(--mango-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            border: none;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--mango-main), var(--mango-dark));
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--mango-main), var(--mango-dark));
+            border: none;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(251, 140, 0, 0.3);
+                color: white;
+            }
+
+        .form-control:focus {
+            border-color: var(--mango-dark);
+            box-shadow: 0 0 0 0.2rem rgba(255, 179, 0, 0.25);
+        }
+
+        a {
+            color: var(--mango-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            a:hover {
+                color: var(--mango-main);
+                text-decoration: underline;
+            }
+
+        .text-danger {
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card shadow">
+                    <div class="card-header">
+                        Login
+                    </div>
+
+                    <div class="card-body">
+                        <form asp-action="Login" method="post">
+                            
+
+                            <!-- Username -->
+                            <div class="form-group mb-3">
+                                <label asp-for="Username"></label>
+                                <input asp-for="Username" class="form-control" placeholder="Enter Username" />
+                                <span asp-validation-for="Username" class="text-danger"></span>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="form-group mb-3">
+                                <label asp-for="Password"></label>
+                                <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" />
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <!-- Login Button -->
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">
+                                    Login
+                                </button>
+                            </div>
+
+                            <!-- Extra Links -->
+                            <div class="text-center mt-3">
+                                <a asp-action="Register">Create Account</a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts{
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+
+</body>
+</html>
