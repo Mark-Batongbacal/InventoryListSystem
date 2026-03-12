@@ -21,6 +21,7 @@
         --mango-dark: #FB8C00;
         --mango-leaf: #4CAF50;
         --mango-bg: #FFFDF5;
+        --pink: #FC6C85;
     }
 
     body {
@@ -115,9 +116,45 @@
         <div>
             <h2 class="mango-title mb-0">Inventory System</h2>
         </div>
-            <button class="btn btn-success" style="background-color: var(--mango-leaf); border:none;" data-bs-toggle="modal" data-bs-target="#addModal">
-                <i class="fas fa-plus"></i> + Add Item
-            </button>
+            <div class="d-flex gap-2">
+                <!-- Add Item Button -->
+                <button class="btn btn-success p-3" style="background-color: var(--mango-leaf); border:none;" data-bs-toggle="modal" data-bs-target="#addModal">
+                    <i class="fas fa-plus"></i> Add Item
+                </button>
+
+                <!-- Logout Button -->
+                <button class="btn btn-success p-3" style="background-color: var(--pink); border:none;" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                    <i class="fas fa-sign-out-alt"></i> Log Out
+                </button>
+            </div>
+
+
+            <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+
+                        <div class="modal-header" style="background-color: var(--pink);">
+                            <h5 class="modal-title text-white" id="logoutModalLabel">Confirm Logout</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <p>Are you sure you want to log out?</p>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+
+                            <!-- Redirect to Logout Action -->
+                            <form method="post" asp-controller="Inventory" asp-action="Logout">
+                                <button type="submit" class="btn btn-danger">Yes, Log Out</button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+                       
 
             <div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
                 <div class="modal-dialog">
